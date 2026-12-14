@@ -31,9 +31,9 @@ Program ini saya buat sebagai mahasiswa Teknik Kelautan untuk menghitung respons
 
 ## Cara pakai (paling mudah, Windows)
 
-1. Buka halaman [**Releases**](../../releases) dan unduh `HMH_Analysis_Structure_v2.1.exe`.
-2. Unduh juga contoh input di folder [`contoh_input/`](contoh_input), taruh di folder yang sama dengan file `.exe`.
-3. Jalankan `.exe`, pilih mode **2D** atau **3D**, isi parameter gelombang (H, T, kedalaman, Cm, Cd, arus), lalu klik analisis.
+1. Buka halaman [**Releases**](../../releases) dan unduh `HMH_Analysis_Structure_v2.1_Windows.zip` (berisi aplikasi, manual, dan contoh input).
+2. Extract zip tersebut, lalu buka folder hasil extract.
+3. Klik dua kali `HMH_Analysis_Structure_v2.1.exe`, pilih mode **2D** atau **3D**, isi parameter gelombang (H, T, kedalaman, Cm, Cd, arus), lalu klik analisis.
 
 > Windows mungkin menampilkan peringatan SmartScreen karena aplikasi belum bertanda tangan digital. Pilih **More info → Run anyway**.
 
