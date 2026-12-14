@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# PyInstaller (hasil build, dibagikan lewat GitHub Releases)
+build/
+dist/
+*.spec
+*.exe
+*.zip
+
+# Keluaran program
+*.pdf
+!docs/*.pdf
+*.hmh
+
+# Lain-lain
+~$*
+.DS_Store
+Thumbs.db
