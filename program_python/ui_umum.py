@@ -10,7 +10,7 @@ from tema import FONT, FONT_MONO, MAC, WINDOWS   # noqa: F401  (dipakai modul la
 
 NAMA_APLIKASI = 'HMH Analysis Structure'
 JUDUL = NAMA_APLIKASI
-VERSI = '2.0'
+VERSI = '2.1'
 EKSTENSI_PROYEK = '.hmh'
 
 
