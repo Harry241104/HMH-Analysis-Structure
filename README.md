@@ -41,21 +41,31 @@ Panduan lengkap (format input, sistem sumbu, rumus, contoh): [`docs/Manual_Pengg
 
 ## Menjalankan dari kode sumber
 
-Perlu Python 3.11 atau lebih baru.
+Perlu Python 3.11 atau lebih baru. Jalankan perintah di bawah satu per satu (Enter setiap baris) di PowerShell atau Command Prompt, dari dalam folder `program_python`.
+
+**Windows**
+
+```powershell
+py -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python morison_app.py
+```
+
+**macOS / Linux**
 
 ```bash
-cd program_python
-python -m venv .venv
-.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-python morison_app.py
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python morison_app.py
 ```
+
+Dua baris pertama cukup dijalankan sekali. Berikutnya, cukup baris terakhir untuk membuka program.
 
 Membuat ulang file `.exe` (Windows):
 
-```bash
-pip install pyinstaller
-bangun_exe.bat
+```powershell
+.venv\Scripts\pip install pyinstaller
+.\bangun_exe.bat
 ```
 
 ## Format input singkat
