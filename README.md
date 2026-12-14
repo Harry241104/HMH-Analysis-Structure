@@ -1,49 +1,49 @@
 # HMH Analysis Structure
 
-**Analisis struktur rangka 2D & 3D akibat beban gelombang dan arus (persamaan Morison) dengan metode matriks kekakuan langsung.**
+**Structural analysis of 2D and 3D offshore frames under wave and current loading (Morison equation), using the direct stiffness method.**
 
-*Structural analysis of 2D/3D offshore frames under wave and current loading (Morison equation), using the direct stiffness method.*
-
-![Model struktur 3D](docs/gambar/model_struktur_3d.png)
+![3D structural model](docs/gambar/model_struktur_3d.png)
 
 ---
 
-## Latar belakang
+## Background
 
-Program ini saya buat sebagai mahasiswa Teknik Kelautan untuk menghitung respons struktur lepas pantai sederhana (misalnya kaki jacket atau rangka terendam) terhadap beban gelombang dan arus. Awalnya berupa skrip MATLAB (`matlab/Coding_besar_rapi.m`), lalu saya kembangkan menjadi aplikasi desktop Python dengan antarmuka grafis, laporan otomatis, dan animasi gelombang.
+I built this program as an Ocean Engineering student to compute the response of simple offshore structures (such as jacket legs or submerged frames) to wave and current loads. It started as a MATLAB script (`matlab/Coding_besar_rapi.m`) and grew into a Python desktop application with a graphical interface, automatic reports, and wave animation.
 
-## Fitur
+> The application interface and the user manual are currently in Indonesian.
 
-- **Mode 2D** (rangka bidang X-Y, 3 DOF per joint) dan **mode 3D** (rangka ruang X-Y-Z, 6 DOF per joint, elemen balok-ruang 12 DOF).
-- **Beban gelombang + arus** dengan persamaan Morison dalam bentuk vektor, berlaku untuk batang dengan orientasi apa pun (vertikal, horizontal, miring).
-  - Kinematika partikel air teori gelombang linier (Airy), bilangan gelombang dari relasi dispersi (Newton-Raphson).
-  - Profil arus power law.
-  - Dapat ditinjau pada fase gelombang tertentu atau dicari fase yang paling kritis.
-- **Beban tambahan**: beban titik pada joint dan beban merata trapesium pada elemen.
-- **Hasil**: perpindahan joint, reaksi tumpuan, gaya ujung elemen, diagram momen/geser/aksial, bentuk deformasi, dan cek tegangan sederhana (von Mises) penampang pipa.
-- **Animasi 3D** gelombang merambat melewati struktur, elemen diwarnai sesuai besar beban Morison; bisa disimpan sebagai GIF.
-- **Keluaran** Excel yang rapi dan laporan PDF (tidak perlu Microsoft Excel terpasang).
-- Input dari Excel (`joint.xlsx`, `member.xlsx`), template input otomatis, simpan/buka proyek (`.hmh`), tema terang/gelap.
+## Features
 
-| Animasi gelombang 3D | Tampilan tema gelap |
+- **2D mode** (plane frame X-Y, 3 DOF per joint) and **3D mode** (space frame X-Y-Z, 6 DOF per joint, 12-DOF space beam elements).
+- **Wave + current loading** using the Morison equation in vector form, valid for members in any orientation (vertical, horizontal, inclined).
+  - Linear (Airy) wave kinematics, wave number from the dispersion relation (Newton-Raphson).
+  - Power-law current profile.
+  - Analyse a chosen wave phase, or scan the wave cycle to find the most critical phase.
+- **Additional loads**: point loads on joints and trapezoidal distributed loads on elements.
+- **Results**: joint displacements, support reactions, member end forces, bending moment / shear / axial diagrams, deformed shape, and a simple von Mises stress check for pipe sections.
+- **3D animation** of the wave travelling through the structure, with elements coloured by Morison load intensity; can be saved as a GIF.
+- **Output** to a formatted Excel workbook and a PDF report (Microsoft Excel not required).
+- Excel input (`joint.xlsx`, `member.xlsx`), input templates, project save/open (`.hmh`), light/dark theme.
+
+| 3D wave animation | Dark theme |
 |---|---|
-| ![Animasi 3D](docs/gambar/anim_gawang_3d.gif) | ![Tema gelap](docs/gambar/frame_jacket_dark.png) |
+| ![3D animation](docs/gambar/anim_gawang_3d.gif) | ![Dark theme](docs/gambar/frame_jacket_dark.png) |
 
-## Cara pakai (paling mudah, Windows)
+## Quick start (Windows)
 
-1. Buka halaman [**Releases**](../../releases) dan unduh `HMH_Analysis_Structure_v2.1_Windows.zip` (berisi aplikasi, manual, dan contoh input).
-2. Extract zip tersebut, lalu buka folder hasil extract.
-3. Klik dua kali `HMH_Analysis_Structure_v2.1.exe`, pilih mode **2D** atau **3D**, isi parameter gelombang (H, T, kedalaman, Cm, Cd, arus), lalu klik analisis.
+1. Go to the [**Releases**](../../releases) page and download `HMH_Analysis_Structure_v2.1_Windows.zip` (application, manual, and example inputs).
+2. Extract the zip and open the extracted folder.
+3. Double-click `HMH_Analysis_Structure_v2.1.exe`, choose **2D** or **3D** mode, enter the wave parameters (H, T, water depth, Cm, Cd, current), and run the analysis.
 
-> Windows mungkin menampilkan peringatan SmartScreen karena aplikasi belum bertanda tangan digital. Pilih **More info → Run anyway**.
+> Windows may show a SmartScreen warning because the app is not digitally signed. Click **More info → Run anyway**.
 
-Panduan lengkap (format input, sistem sumbu, rumus, contoh): [`docs/Manual_Pengguna_HMH_Analysis_Structure.pdf`](docs/Manual_Pengguna_HMH_Analysis_Structure.pdf).
+Full guide (input format, coordinate systems, formulas, worked example): [`docs/Manual_Pengguna_HMH_Analysis_Structure.pdf`](docs/Manual_Pengguna_HMH_Analysis_Structure.pdf) (Indonesian).
 
-## Menjalankan dari kode sumber
+## Running from source
 
-Perlu Python 3.11 atau lebih baru. Jalankan perintah di bawah satu per satu (Enter setiap baris) di PowerShell atau Command Prompt, dari dalam folder `program_python`.
+Requires Python 3.11 or newer. Run the commands below one at a time from inside the `program_python` folder.
 
-**Windows**
+**Windows** (PowerShell or Command Prompt)
 
 ```powershell
 py -m venv .venv
@@ -59,39 +59,39 @@ python3 -m venv .venv
 .venv/bin/python morison_app.py
 ```
 
-Dua baris pertama cukup dijalankan sekali. Berikutnya, cukup baris terakhir untuk membuka program.
+The first two lines are only needed once. After that, the last line is enough to start the program.
 
-Membuat ulang file `.exe` (Windows):
+Building the `.exe` yourself (Windows):
 
 ```powershell
 .venv\Scripts\pip install pyinstaller
 .\bangun_exe.bat
 ```
 
-## Format input singkat
+## Input format
 
-| File | Kolom |
+| File | Columns |
 |---|---|
-| `joint.xlsx` (3D) | No, x, y, z, kekangan dx dy dz Mx My Mz (1 = bebas, 0 = jepit), beban titik Fx Fy Fz Mx My Mz |
-| `member.xlsx` (3D) | No, Joint 1, Joint 2, D luar (m), tebal (m), E (kPa), ν |
-| `joint_2d.xlsx` | No, x, y, kekangan dx dy rz, beban titik Fx Fy M |
-| `member_2d.xlsx` | No, Joint 1, Joint 2, D luar (m), tebal (m), E (kPa) |
+| `joint.xlsx` (3D) | No, x, y, z, restraints dx dy dz Mx My Mz (1 = free, 0 = fixed), point loads Fx Fy Fz Mx My Mz |
+| `member.xlsx` (3D) | No, Joint 1, Joint 2, outer diameter D (m), wall thickness (m), E (kPa), ν |
+| `joint_2d.xlsx` | No, x, y, restraints dx dy rz, point loads Fx Fy M |
+| `member_2d.xlsx` | No, Joint 1, Joint 2, outer diameter D (m), wall thickness (m), E (kPa) |
 
-Satuan: kN, m, kPa, s. Sumbu: Y = arah rambat gelombang, Z ke atas, z = 0 di muka air rata-rata (MWL).
+Units: kN, m, kPa, s. Axes: Y = wave propagation direction, Z upward, z = 0 at mean water level (MWL).
 
-## Struktur folder
+## Repository structure
 
 ```
-program_python/   kode aplikasi (Python, Tkinter + matplotlib + numpy)
-contoh_input/     contoh file Excel joint & member (2D dan 3D)
-matlab/           versi awal program dalam MATLAB
-docs/             manual pengguna dan gambar
+program_python/   application source code (Python, Tkinter + matplotlib + numpy)
+contoh_input/     example joint & member Excel files (2D and 3D)
+matlab/           original MATLAB version
+docs/             user manual and images
 ```
 
-## Batasan
+## Limitations
 
-Analisis statik linier pada satu fase gelombang. Belum mencakup efek dinamis, tekuk, tekanan hidrostatik, interaksi tanah-struktur, maupun faktor keamanan peraturan. Hasil cek tegangan bersifat sederhana dan untuk keperluan belajar.
+Linear static analysis at a single wave phase. Dynamic effects, buckling, hydrostatic pressure, soil-structure interaction, and code safety factors are not included. The stress check is simplified and intended for learning purposes.
 
-## Lisensi
+## License
 
 [MIT](LICENSE)
